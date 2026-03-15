@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Presence Studio — Digital Presence for Local Businesses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --dark: #111110;
+    --card: #161614;
+    --border: rgba(201,169,110,0.15);
+    --border-hover: rgba(201,169,110,0.35);
+    --gold: #c9a96e;
+    --gold-light: #e0c48a;
+    --gold-dim: rgba(201,169,110,0.6);
+    --white: #f5f0e8;
+    --muted: #6b6b66;
+    --muted-2: #888880;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Jost', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--sans);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 60px;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.4s, background 0.4s;
+    background: transparent;
+  }
+  nav.scrolled {
+    border-color: var(--border);
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 14px;
+    text-decoration: none;
+  }
+  .nav-emblem {
+    width: 36px; height: 36px;
+  }
+  .nav-brand {
+    display: flex; flex-direction: column;
+  }
+  .nav-name {
+    font-family: var(--serif);
+    font-size: 16px; letter-spacing: 5px;
+    color: var(--white); font-weight: 400;
+  }
+  .nav-sub {
+    font-size: 8px; letter-spacing: 4px;
+    color: var(--gold); font-weight: 300;
+    margin-top: 1px;
+  }
+  .nav-links {
+    display: flex; gap: 40px; list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted-2); text-decoration: none;
+    font-size: 11px; letter-spacing: 3px; font-weight: 300;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    border: 1px solid var(--border-hover);
+    color: var(--gold) !important;
+    padding: 10px 24px !important;
+    letter-spacing: 2px !important;
+    transition: background 0.3s, color 0.3s !important;
+  }
+  .nav-cta:hover {
+    background: var(--gold) !important;
+    color: var(--black) !important;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 40px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,169,110,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,169,110,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 40%, transparent 100%);
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,169,110,0.08) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 10px; letter-spacing: 6px;
+    color: var(--gold); font-weight: 300;
+    text-transform: uppercase; margin-bottom: 28px;
+    position: relative;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; display: block;
+    width: 40px; height: 1px; background: var(--gold-dim);
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(52px, 8vw, 100px);
+    font-weight: 300; line-height: 1.05;
+    letter-spacing: 2px;
+    color: var(--white);
+    position: relative; margin-bottom: 12px;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--gold);
+  }
+  .hero-sub {
+    font-family: var(--serif);
+    font-size: clamp(20px, 3vw, 32px);
+    font-weight: 300; font-style: italic;
+    color: var(--muted-2);
+    margin-bottom: 40px; position: relative;
+  }
+  .hero-desc {
+    font-size: 13px; letter-spacing: 1px;
+    color: var(--muted); line-height: 1.9;
+    max-width: 480px; position: relative;
+    margin-bottom: 56px;
+  }
+  .hero-actions {
+    display: flex; gap: 20px; align-items: center;
+    position: relative;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    padding: 16px 40px;
+    font-family: var(--sans);
+    font-size: 10px; letter-spacing: 4px;
+    font-weight: 500; text-transform: uppercase;
+    border: none; cursor: pointer;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-ghost {
+    color: var(--muted-2);
+    font-size: 10px; letter-spacing: 3px;
+    font-weight: 300; text-transform: uppercase;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+    transition: color 0.3s;
+  }
+  .btn-ghost:hover { color: var(--gold); }
+  .btn-ghost::after { content: '→'; }
+
+  /* ---- SECTION COMMON ---- */
+  section { padding: 120px 60px; }
+  .section-eyebrow {
+    font-size: 9px; letter-spacing: 5px;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 20px; font-weight: 300;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 300; line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-desc {
+    font-size: 13px; letter-spacing: 0.5px;
+    color: var(--muted); line-height: 1.9;
+    max-width: 520px; margin-bottom: 60px;
+  }
+  .gold-rule {
+    width: 40px; height: 1px;
+    background: var(--gold); margin-bottom: 28px;
+  }
+
+  /* ---- MARQUEE ---- */
+  .marquee-wrap {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 0; overflow: hidden;
+    background: var(--card);
+  }
+  .marquee-track {
+    display: flex; gap: 60px;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-size: 10px; letter-spacing: 4px;
+    color: var(--muted); text-transform: uppercase;
+    display: flex; align-items: center; gap: 24px;
+    flex-shrink: 0;
+  }
+  .marquee-item span {
+    color: var(--gold); font-size: 12px;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ---- SERVICES ---- */
+  #services { background: var(--dark); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    border: 1px solid var(--border);
+    margin-top: 60px;
+  }
+  .service-card {
+    padding: 48px 40px;
+    border: 1px solid transparent;
+    background: var(--card);
+    transition: border-color 0.4s, background 0.3s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { border-color: var(--border); background: #1a1a17; }
+  .service-num {
+    font-family: var(--serif);
+    font-size: 11px; letter-spacing: 3px;
+    color: var(--gold-dim); margin-bottom: 28px;
+    display: block;
+  }
+  .service-icon {
+    width: 44px; height: 44px; margin-bottom: 24px;
+  }
+  .service-name {
+    font-family: var(--serif);
+    font-size: 26px; font-weight: 400;
+    margin-bottom: 14px; line-height: 1.2;
+  }
+  .service-text {
+    font-size: 12px; letter-spacing: 0.3px;
+    color: var(--muted); line-height: 1.9;
+    margin-bottom: 28px;
+  }
+  .service-link {
+    font-size: 9px; letter-spacing: 3px;
+    color: var(--gold); text-transform: uppercase;
+    text-decoration: none; font-weight: 400;
+    display: flex; align-items: center; gap: 8px;
+    transition: gap 0.3s;
+  }
+  .service-card:hover .service-link { gap: 14px; }
+  .service-link::after { content: '→'; }
+
+  /* ---- WHO WE SERVE ---- */
+  #clients { background: var(--black); }
+  .clients-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+    margin-top: 0;
+  }
+  .clients-list {
+    display: flex; flex-direction: column; gap: 0;
+  }
+  .client-item {
+    display: flex; align-items: center; gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+    transition: border-color 0.3s;
+  }
+  .client-item:first-child { border-top: 1px solid var(--border); }
+  .client-item:hover { border-color: var(--border-hover); }
+  .client-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%; background: var(--gold); flex-shrink: 0;
+  }
+  .client-name {
+    font-family: var(--serif);
+    font-size: 22px; font-weight: 400;
+    color: var(--white); flex: 1;
+  }
+  .client-tag {
+    font-size: 9px; letter-spacing: 2px;
+    color: var(--muted); text-transform: uppercase;
+  }
+  .clients-visual {
+    position: relative; height: 440px;
+  }
+  .cv-card {
+    position: absolute;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 28px 32px;
+    transition: border-color 0.4s;
+  }
+  .cv-card:hover { border-color: var(--border-hover); }
+  .cv-card-1 { top: 0; left: 0; right: 60px; }
+  .cv-card-2 { top: 120px; left: 40px; right: 0; }
+  .cv-card-3 { top: 260px; left: 0; right: 80px; }
+  .cv-label {
+    font-size: 9px; letter-spacing: 3px;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .cv-value {
+    font-family: var(--serif);
+    font-size: 32px; font-weight: 300;
+  }
+  .cv-desc {
+    font-size: 11px; color: var(--muted);
+    letter-spacing: 0.5px; margin-top: 4px;
+  }
+
+  /* ---- PROCESS ---- */
+  #process { background: var(--dark); }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 60px;
+    border: 1px solid var(--border);
+  }
+  .process-step {
+    padding: 48px 36px;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+  .process-step:last-child { border-right: none; }
+  .step-num {
+    font-family: var(--serif);
+    font-size: 64px; font-weight: 300;
+    color: rgba(201,169,110,0.08); line-height: 1;
+    margin-bottom: -16px;
+  }
+  .step-name {
+    font-family: var(--serif);
+    font-size: 22px; font-weight: 400;
+    margin-bottom: 14px;
+  }
+  .step-desc {
+    font-size: 12px; color: var(--muted);
+    line-height: 1.9; letter-spacing: 0.3px;
+  }
+
+  /* ---- PRICING ---- */
+  #pricing { background: var(--black); }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px; margin-top: 60px;
+    border: 1px solid var(--border);
+  }
+  .price-card {
+    background: var(--card);
+    padding: 52px 40px;
+    position: relative;
+    transition: background 0.3s;
+  }
+  .price-card:hover { background: #1a1a17; }
+  .price-card.featured {
+    background: #16150f;
+    border: 1px solid var(--border-hover);
+    margin: -1px;
+  }
+  .featured-tag {
+    position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--black);
+    font-size: 8px; letter-spacing: 3px;
+    font-weight: 500; text-transform: uppercase;
+    padding: 5px 16px;
+  }
+  .price-tier {
+    font-size: 9px; letter-spacing: 4px;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .price-name {
+    font-family: var(--serif);
+    font-size: 30px; font-weight: 400;
+    margin-bottom: 10px;
+  }
+  .price-amount {
+    display: flex; align-items: baseline; gap: 4px;
+    margin-bottom: 8px;
+  }
+  .price-currency {
+    font-family: var(--serif);
+    font-size: 20px; color: var(--gold);
+  }
+  .price-value {
+    font-family: var(--serif);
+    font-size: 52px; font-weight: 300; line-height: 1;
+  }
+  .price-period {
+    font-size: 11px; color: var(--muted);
+    margin-bottom: 32px;
+  }
+  .price-rule {
+    height: 1px; background: var(--border);
+    margin-bottom: 32px;
+  }
+  .price-features {
+    list-style: none; display: flex;
+    flex-direction: column; gap: 14px;
+    margin-bottom: 40px;
+  }
+  .price-features li {
+    font-size: 12px; color: var(--muted-2);
+    letter-spacing: 0.3px;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .price-features li::before {
+    content: '✦'; color: var(--gold);
+    font-size: 8px; margin-top: 3px; flex-shrink: 0;
+  }
+
+  /* ---- TESTIMONIALS ---- */
+  #testimonials { background: var(--dark); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 60px;
+  }
+  .testi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 40px 36px;
+    position: relative;
+    transition: border-color 0.4s;
+  }
+  .testi-card:hover { border-color: var(--border-hover); }
+  .testi-quote {
+    font-family: var(--serif);
+    font-size: 48px; line-height: 0.8;
+    color: var(--gold); margin-bottom: 20px;
+    font-style: italic;
+  }
+  .testi-text {
+    font-family: var(--serif);
+    font-size: 17px; font-weight: 300;
+    font-style: italic; line-height: 1.6;
+    color: var(--white); margin-bottom: 28px;
+  }
+  .testi-rule { height: 1px; background: var(--border); margin-bottom: 20px; }
+  .testi-name {
+    font-size: 11px; letter-spacing: 2px;
+    color: var(--white); font-weight: 400;
+  }
+  .testi-biz {
+    font-size: 10px; letter-spacing: 1px;
+    color: var(--gold-dim); margin-top: 4px;
+  }
+
+  /* ---- CTA SECTION ---- */
+  #contact {
+    background: var(--black);
+    text-align: center;
+    padding: 140px 60px;
+    position: relative; overflow: hidden;
+  }
+  .cta-glow {
+    position: absolute;
+    width: 800px; height: 400px;
+    background: radial-gradient(ellipse, rgba(201,169,110,0.06) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .cta-title {
+    font-family: var(--serif);
+    font-size: clamp(42px, 6vw, 84px);
+    font-weight: 300; line-height: 1.1;
+    margin-bottom: 24px; position: relative;
+  }
+  .cta-title em { font-style: italic; color: var(--gold); }
+  .cta-desc {
+    font-size: 13px; color: var(--muted);
+    letter-spacing: 0.5px; line-height: 1.9;
+    max-width: 440px; margin: 0 auto 48px;
+    position: relative;
+  }
+  .cta-form {
+    display: flex; gap: 0;
+    max-width: 480px; margin: 0 auto;
+    position: relative;
+  }
+  .cta-input {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-right: none;
+    color: var(--white);
+    padding: 16px 24px;
+    font-family: var(--sans);
+    font-size: 12px; letter-spacing: 1px;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .cta-input:focus { border-color: var(--border-hover); }
+  .cta-input::placeholder { color: var(--muted); }
+  .cta-submit {
+    background: var(--gold);
+    border: 1px solid var(--gold);
+    color: var(--black);
+    padding: 16px 32px;
+    font-family: var(--sans);
+    font-size: 9px; letter-spacing: 3px;
+    font-weight: 500; text-transform: uppercase;
+    cursor: pointer; white-space: nowrap;
+    transition: background 0.3s;
+  }
+  .cta-submit:hover { background: var(--gold-light); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 48px 60px;
+    display: flex; align-items: center;
+    justify-content: space-between;
+    background: var(--dark);
+  }
+  .footer-copy {
+    font-size: 10px; letter-spacing: 2px;
+    color: var(--muted); font-weight: 300;
+  }
+  .footer-tagline {
+    font-family: var(--serif);
+    font-size: 13px; font-style: italic;
+    color: var(--gold-dim);
+  }
+  .footer-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .footer-links a {
+    font-size: 9px; letter-spacing: 2px;
+    color: var(--muted); text-decoration: none;
+    text-transform: uppercase; transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    section { padding: 80px 24px; }
+    .clients-layout { grid-template-columns: 1fr; gap: 40px; }
+    .clients-visual { height: 260px; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+    .cta-form { flex-direction: column; }
+    .cta-input { border-right: 1px solid var(--border); border-bottom: none; }
+  }
+  @media (max-width: 600px) {
+    .process-steps { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ====== SCROLL ANIMATIONS ====== */
+
+  /* Base hidden state for reveal elements */
+  .reveal {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity 0.75s cubic-bezier(0.22,1,0.36,1), transform 0.75s cubic-bezier(0.22,1,0.36,1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Staggered children */
+  .reveal-stagger > * {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1);
+  }
+  .reveal-stagger.visible > *:nth-child(1) { opacity:1; transform:translateY(0); transition-delay: 0.05s; }
+  .reveal-stagger.visible > *:nth-child(2) { opacity:1; transform:translateY(0); transition-delay: 0.15s; }
+  .reveal-stagger.visible > *:nth-child(3) { opacity:1; transform:translateY(0); transition-delay: 0.25s; }
+  .reveal-stagger.visible > *:nth-child(4) { opacity:1; transform:translateY(0); transition-delay: 0.35s; }
+  .reveal-stagger.visible > *:nth-child(5) { opacity:1; transform:translateY(0); transition-delay: 0.45s; }
+  .reveal-stagger.visible > *:nth-child(6) { opacity:1; transform:translateY(0); transition-delay: 0.55s; }
+
+  /* Slide from left */
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-48px);
+    transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1);
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+  /* Slide from right */
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(48px);
+    transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1);
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* Scale in */
+  .reveal-scale {
+    opacity: 0;
+    transform: scale(0.93);
+    transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+  }
+  .reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+  /* Gold line draw animation */
+  .gold-line-draw {
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 1s cubic-bezier(0.22,1,0.36,1);
+  }
+  .gold-line-draw.visible { width: 40px; }
+
+  /* Hero parallax layers */
+  .hero-grid { will-change: transform; }
+
+  /* Stat counter */
+  .cv-value[data-target] { display: block; }
+
+  /* Process step number count-up glow */
+  .process-step { transition: border-color 0.4s; }
+  .process-step.in-view .step-num {
+    color: rgba(201,169,110,0.18);
+    transition: color 0.6s;
+  }
+
+  /* Scrolling progress bar at top */
+  #scroll-progress {
+    position: fixed; top: 0; left: 0; z-index: 200;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    width: 0%;
+    transition: width 0.1s linear;
+    pointer-events: none;
+  }
+
+  /* Section title word-by-word */
+  .word-reveal .word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .word-reveal.visible .word {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+
+<!-- ====== NAV ====== -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <svg class="nav-emblem" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="none" stroke="#c9a96e" stroke-width="1"/>
+      <polygon points="18,8 27,13 27,23 18,28 9,23 9,13" fill="none" stroke="#c9a96e" stroke-width="0.5" opacity="0.5"/>
+      <line x1="12" y1="13" x2="12" y2="23" stroke="#c9a96e" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M12,13 Q21,12 21,17 Q21,22 12,21" fill="none" stroke="#c9a96e" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <div class="nav-brand">
+      <span class="nav-name">PRESENCE</span>
+      <span class="nav-sub">STUDIO</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#clients">Who We Serve</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact" class="nav-cta">Start a Project</a></li>
+  </ul>
+</nav>
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-eyebrow reveal" style="transition-delay:0.1s">Digital Agency for Local Businesses</div>
+  <h1 class="hero-title reveal" style="transition-delay:0.25s">
+    Your Business Deserves<br/>
+    a <em>Powerful</em> Presence
+  </h1>
+  <p class="hero-sub reveal" style="transition-delay:0.4s">Websites. Social Media. Brand Identity.</p>
+  <p class="hero-desc reveal" style="transition-delay:0.55s">
+    We help restaurants, cafes, boutiques, and local businesses build 
+    a commanding digital presence that attracts customers and commands attention.
+  </p>
+  <div class="hero-actions reveal" style="transition-delay:0.7s">
+    <a href="#contact" class="btn-primary">Start a Project</a>
+    <a href="#services" class="btn-ghost">View Services</a>
+  </div>
+</section>
+
+<!-- ====== MARQUEE ====== -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">Restaurants <span>✦</span></div>
+    <div class="marquee-item">Cafes <span>✦</span></div>
+    <div class="marquee-item">Clothing Boutiques <span>✦</span></div>
+    <div class="marquee-item">Salons & Spas <span>✦</span></div>
+    <div class="marquee-item">Gyms & Studios <span>✦</span></div>
+    <div class="marquee-item">Bakeries <span>✦</span></div>
+    <div class="marquee-item">Local Shops <span>✦</span></div>
+    <div class="marquee-item">Hotels <span>✦</span></div>
+    <div class="marquee-item">Restaurants <span>✦</span></div>
+    <div class="marquee-item">Cafes <span>✦</span></div>
+    <div class="marquee-item">Clothing Boutiques <span>✦</span></div>
+    <div class="marquee-item">Salons & Spas <span>✦</span></div>
+    <div class="marquee-item">Gyms & Studios <span>✦</span></div>
+    <div class="marquee-item">Bakeries <span>✦</span></div>
+    <div class="marquee-item">Local Shops <span>✦</span></div>
+    <div class="marquee-item">Hotels <span>✦</span></div>
+  </div>
+</div>
+
+<!-- ====== SERVICES ====== -->
+<section id="services">
+  <div class="section-eyebrow reveal">What We Do</div>
+  <h2 class="section-title reveal" style="transition-delay:0.1s">Services Crafted<br/>for <em>Local Business</em></h2>
+  <p class="section-desc reveal" style="transition-delay:0.2s">
+    Every service is tailored to help your business get discovered, trusted, 
+    and chosen — by the right customers in your city.
+  </p>
+  <div class="services-grid reveal-stagger">
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <svg class="service-icon" viewBox="0 0 44 44" fill="none">
+        <rect x="4" y="8" width="36" height="28" rx="3" stroke="#c9a96e" stroke-width="1.2"/>
+        <line x1="4" y1="16" x2="40" y2="16" stroke="#c9a96e" stroke-width="1" opacity="0.5"/>
+        <circle cx="9" cy="12" r="1.5" fill="#c9a96e" opacity="0.6"/>
+        <circle cx="14" cy="12" r="1.5" fill="#c9a96e" opacity="0.6"/>
+        <rect x="10" y="22" width="10" height="8" rx="1" fill="#c9a96e" opacity="0.2" stroke="#c9a96e" stroke-width="0.8"/>
+        <rect x="24" y="22" width="10" height="3" rx="1" fill="#c9a96e" opacity="0.15"/>
+        <rect x="24" y="27" width="7" height="3" rx="1" fill="#c9a96e" opacity="0.1"/>
+      </svg>
+      <h3 class="service-name">Landing Page Design</h3>
+      <p class="service-text">A stunning, conversion-focused website that showcases your business and turns visitors into loyal customers. Mobile-perfect and built to impress.</p>
+      <a href="#contact" class="service-link">Enquire</a>
+    </div>
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <svg class="service-icon" viewBox="0 0 44 44" fill="none">
+        <rect x="8" y="6" width="28" height="32" rx="3" stroke="#c9a96e" stroke-width="1.2"/>
+        <circle cx="22" cy="18" r="6" stroke="#c9a96e" stroke-width="1" opacity="0.7"/>
+        <rect x="13" y="28" width="18" height="2" rx="1" fill="#c9a96e" opacity="0.3"/>
+        <rect x="16" y="32" width="12" height="2" rx="1" fill="#c9a96e" opacity="0.2"/>
+      </svg>
+      <h3 class="service-name">Social Media Management</h3>
+      <p class="service-text">We create, schedule and manage your Instagram, Facebook and Google Business content — so you stay top-of-mind without lifting a finger.</p>
+      <a href="#contact" class="service-link">Enquire</a>
+    </div>
+    <div class="service-card">
+      <span class="service-num">03</span>
+      <svg class="service-icon" viewBox="0 0 44 44" fill="none">
+        <polygon points="22,4 26,16 40,16 29,24 33,36 22,28 11,36 15,24 4,16 18,16" stroke="#c9a96e" stroke-width="1.2" fill="none" opacity="0.8"/>
+        <polygon points="22,10 24,17 31,17 26,21 28,28 22,24 16,28 18,21 13,17 20,17" fill="#c9a96e" opacity="0.15"/>
+      </svg>
+      <h3 class="service-name">Brand Identity</h3>
+      <p class="service-text">Logo, color palette, typography and brand guidelines — everything you need to look professional, consistent and unforgettable across all platforms.</p>
+      <a href="#contact" class="service-link">Enquire</a>
+    </div>
+    <div class="service-card">
+      <span class="service-num">04</span>
+      <svg class="service-icon" viewBox="0 0 44 44" fill="none">
+        <circle cx="22" cy="22" r="16" stroke="#c9a96e" stroke-width="1.2" opacity="0.7"/>
+        <circle cx="22" cy="22" r="10" stroke="#c9a96e" stroke-width="0.8" opacity="0.4"/>
+        <circle cx="22" cy="22" r="4" fill="#c9a96e" opacity="0.3"/>
+        <line x1="22" y1="6" x2="22" y2="38" stroke="#c9a96e" stroke-width="0.8" opacity="0.3"/>
+        <line x1="6" y1="22" x2="38" y2="22" stroke="#c9a96e" stroke-width="0.8" opacity="0.3"/>
+      </svg>
+      <h3 class="service-name">Google Business Setup</h3>
+      <p class="service-text">Get discovered on Google Maps and Search. We set up and optimise your Google Business Profile so local customers find you first, every time.</p>
+      <a href="#contact" class="service-link">Enquire</a>
+    </div>
+    <div class="service-card">
+      <span class="service-num">05</span>
+      <svg class="service-icon" viewBox="0 0 44 44" fill="none">
+        <rect x="6" y="14" width="32" height="20" rx="3" stroke="#c9a96e" stroke-width="1.2"/>
+        <path d="M14 24 L18 20 L22 23 L26 18 L30 22" stroke="#c9a96e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <rect x="14" y="8" width="5" height="8" rx="1" fill="#c9a96e" opacity="0.15" stroke="#c9a96e" stroke-width="0.8"/>
+        <rect x="22" y="10" width="5" height="6" rx="1" fill="#c9a96e" opacity="0.1" stroke="#c9a96e" stroke-width="0.8"/>
+      </svg>
+      <h3 class="service-name">Monthly Growth Reports</h3>
+      <p class="service-text">Track exactly how your digital presence is performing. We deliver clear, actionable reports on traffic, followers, enquiries and growth every month.</p>
+      <a href="#contact" class="service-link">Enquire</a>
+    </div>
+    <div class="service-card">
+      <span class="service-num">06</span>
+      <svg class="service-icon" viewBox="0 0 44 44" fill="none">
+        <path d="M8 34 L8 20 L16 14 L24 20 L32 10 L36 14 L36 34Z" fill="#c9a96e" opacity="0.08" stroke="#c9a96e" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="36" cy="10" r="3" fill="#c9a96e" opacity="0.5"/>
+      </svg>
+      <h3 class="service-name">Paid Ad Campaigns</h3>
+      <p class="service-text">Meta and Google Ads targeted to your exact neighbourhood and customer type. We manage your budget to bring in real foot traffic and online orders.</p>
+      <a href="#contact" class="service-link">Enquire</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== WHO WE SERVE ====== -->
+<section id="clients">
+  <div class="clients-layout">
+    <div>
+      <div class="section-eyebrow reveal">Who We Serve</div>
+      <h2 class="section-title reveal" style="transition-delay:0.1s">Built for the<br/><em>Heart</em> of Your City</h2>
+      <div class="gold-line-draw reveal" style="transition-delay:0.2s; margin-bottom:28px;"></div>
+      <p class="section-desc reveal" style="transition-delay:0.25s">
+        We specialise in working with local businesses that have a story worth telling 
+        and customers worth reaching. If you serve your community, we're here to amplify you.
+      </p>
+      <div class="clients-list reveal-stagger">
+        <div class="client-item">
+          <div class="client-dot"></div>
+          <span class="client-name">Restaurants & Cafes</span>
+          <span class="client-tag">F&B</span>
+        </div>
+        <div class="client-item">
+          <div class="client-dot"></div>
+          <span class="client-name">Clothing & Boutiques</span>
+          <span class="client-tag">Retail</span>
+        </div>
+        <div class="client-item">
+          <div class="client-dot"></div>
+          <span class="client-name">Salons & Wellness</span>
+          <span class="client-tag">Beauty</span>
+        </div>
+        <div class="client-item">
+          <div class="client-dot"></div>
+          <span class="client-name">Gyms & Fitness Studios</span>
+          <span class="client-tag">Health</span>
+        </div>
+        <div class="client-item">
+          <div class="client-dot"></div>
+          <span class="client-name">Hotels & Guesthouses</span>
+          <span class="client-tag">Hospitality</span>
+        </div>
+      </div>
+    </div>
+    <div class="clients-visual">
+      <div class="cv-card cv-card-1 reveal-scale" style="transition-delay:0.1s">
+        <div class="cv-label">Businesses Transformed</div>
+        <div class="cv-value" data-target="120" data-suffix="+">0+</div>
+        <div class="cv-desc">local businesses across India</div>
+      </div>
+      <div class="cv-card cv-card-2 reveal-scale" style="transition-delay:0.25s">
+        <div class="cv-label">Average Growth</div>
+        <div class="cv-value" data-target="3.4" data-suffix="×" data-decimal="1">0×</div>
+        <div class="cv-desc">increase in online enquiries</div>
+      </div>
+      <div class="cv-card cv-card-3 reveal-scale" style="transition-delay:0.4s">
+        <div class="cv-label">Client Retention</div>
+        <div class="cv-value" data-target="94" data-suffix="%">0%</div>
+        <div class="cv-desc">stay with us beyond 6 months</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PROCESS ====== -->
+<section id="process">
+  <div style="max-width: 600px;">
+    <div class="section-eyebrow reveal">Our Process</div>
+    <h2 class="section-title reveal" style="transition-delay:0.1s">From First Call to<br/><em>Full Launch</em></h2>
+    <p class="section-desc reveal" style="transition-delay:0.2s">A streamlined 4-step process designed to get your business live and growing as fast as possible — with zero stress on your end.</p>
+  </div>
+  <div class="process-steps reveal-stagger">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <h3 class="step-name">Discovery Call</h3>
+      <p class="step-desc">We learn everything about your business, customers, goals and competitors. A focused 45-minute conversation sets the entire direction.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <h3 class="step-name">Strategy & Design</h3>
+      <p class="step-desc">We craft your brand strategy and present initial designs. You review, give feedback, and we refine until it's exactly right.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <h3 class="step-name">Build & Launch</h3>
+      <p class="step-desc">Your website goes live, social pages go up, and your online presence is officially open for business. Typically within 2 weeks.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <h3 class="step-name">Grow & Maintain</h3>
+      <p class="step-desc">We manage, post, optimise and report monthly. Your presence stays fresh, active and performing while you focus on your business.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PRICING ====== -->
+<section id="pricing">
+  <div class="section-eyebrow reveal">Investment</div>
+  <h2 class="section-title reveal" style="transition-delay:0.1s">Clear Pricing,<br/><em>No Surprises</em></h2>
+  <p class="section-desc reveal" style="transition-delay:0.2s">Transparent packages designed for local businesses. Every plan includes personal support and real results.</p>
+  <div class="pricing-grid reveal-stagger">
+    <div class="price-card">
+      <div class="price-tier">Starter</div>
+      <div class="price-name">Establish</div>
+      <div class="price-amount">
+        <span class="price-currency">₹</span>
+        <span class="price-value">9,999</span>
+      </div>
+      <div class="price-period">one-time setup</div>
+      <div class="price-rule"></div>
+      <ul class="price-features">
+        <li>Single-page landing website</li>
+        <li>Google Business Profile setup</li>
+        <li>Basic logo & brand colours</li>
+        <li>2 social media pages setup</li>
+        <li>30-day post-launch support</li>
+      </ul>
+      <a href="#contact" class="btn-primary" style="display:block;text-align:center;">Get Started</a>
+    </div>
+    <div class="price-card featured">
+      <div class="featured-tag">Most Popular</div>
+      <div class="price-tier">Growth</div>
+      <div class="price-name">Presence</div>
+      <div class="price-amount">
+        <span class="price-currency">₹</span>
+        <span class="price-value">7,999</span>
+      </div>
+      <div class="price-period">per month (min. 3 months)</div>
+      <div class="price-rule"></div>
+      <ul class="price-features">
+        <li>Full website + monthly updates</li>
+        <li>12 social media posts/month</li>
+        <li>Stories & reels creation</li>
+        <li>Google Business management</li>
+        <li>Monthly performance report</li>
+        <li>Dedicated account manager</li>
+      </ul>
+      <a href="#contact" class="btn-primary" style="display:block;text-align:center;">Get Started</a>
+    </div>
+    <div class="price-card">
+      <div class="price-tier">Premium</div>
+      <div class="price-name">Dominate</div>
+      <div class="price-amount">
+        <span class="price-currency">₹</span>
+        <span class="price-value">14,999</span>
+      </div>
+      <div class="price-period">per month (min. 3 months)</div>
+      <div class="price-rule"></div>
+      <ul class="price-features">
+        <li>Multi-page website + e-menu</li>
+        <li>20 posts/month + daily stories</li>
+        <li>Paid ad campaigns (Meta/Google)</li>
+        <li>Full brand identity package</li>
+        <li>Weekly reports & strategy calls</li>
+        <li>Priority 24hr support</li>
+      </ul>
+      <a href="#contact" class="btn-primary" style="display:block;text-align:center;">Get Started</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== TESTIMONIALS ====== -->
+<section id="testimonials">
+  <div class="section-eyebrow reveal">Client Stories</div>
+  <h2 class="section-title reveal" style="transition-delay:0.1s">What Business Owners<br/><em>Say About Us</em></h2>
+  <div class="testimonials-grid reveal-stagger">
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Within 3 months of working with Presence Studio, our weekend bookings doubled. The Instagram content they create looks like it's from a luxury brand.</p>
+      <div class="testi-rule"></div>
+      <div class="testi-name">RAMESH KUMAR</div>
+      <div class="testi-biz">The Copper Pot Restaurant, Hyderabad</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">I had no online presence at all. Now I have a beautiful website, 4,000 Instagram followers and customers who found me through Google every single day.</p>
+      <div class="testi-rule"></div>
+      <div class="testi-name">PRIYA NAIR</div>
+      <div class="testi-biz">Bloom Boutique, Bengaluru</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">The team understood exactly what our cafe stood for and translated it into a visual identity that our customers instantly recognise and love. Worth every rupee.</p>
+      <div class="testi-rule"></div>
+      <div class="testi-name">ANANYA SHARMA</div>
+      <div class="testi-biz">Driftwood Cafe, Chennai</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CTA ====== -->
+<section id="contact">
+  <div class="cta-glow"></div>
+  <div class="section-eyebrow reveal" style="position:relative;">Ready to Grow</div>
+  <h2 class="cta-title reveal" style="transition-delay:0.1s">Let's Build Your<br/><em>Presence</em> Together</h2>
+  <p class="cta-desc reveal" style="transition-delay:0.2s">Leave your WhatsApp number or email below and we'll reach out within 24 hours for a free consultation.</p>
+  <div class="cta-form reveal" style="transition-delay:0.3s">
+    <input class="cta-input" type="text" placeholder="Your email or WhatsApp number"/>
+    <button class="cta-submit">Send →</button>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="footer-copy">© 2025 Presence Studio. All rights reserved.</div>
+  <div class="footer-tagline">Your business. Elevated.</div>
+  <ul class="footer-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  // ── Scroll progress bar ──
+  const progressBar = document.getElementById('scroll-progress');
+  function updateProgress() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = (scrollTop / docHeight * 100) + '%';
+  }
+
+  // ── Nav scroll ──
+  const nav = document.getElementById('navbar');
+  function updateNav() {
+    if (window.scrollY > 40) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  }
+
+  // ── Hero parallax ──
+  const heroGrid = document.querySelector('.hero-grid');
+  const heroGlow = document.querySelector('.hero-glow');
+  function updateParallax() {
+    const y = window.scrollY;
+    if (heroGrid) heroGrid.style.transform = `translateY(${y * 0.3}px)`;
+    if (heroGlow) heroGlow.style.transform = `translate(-50%, calc(-50% + ${y * 0.15}px))`;
+  }
+
+  // ── Intersection Observer for reveal classes ──
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      } else {
+        // Reset so animation replays on next scroll-into-view
+        entry.target.classList.remove('visible');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-stagger, .gold-line-draw').forEach(el => {
+    revealObserver.observe(el);
+  });
+
+  // ── Auto-trigger hero reveals (already in view on load) ──
+  document.querySelectorAll('.hero .reveal').forEach(el => {
+    setTimeout(() => el.classList.add('visible'), 100);
+  });
+
+  // ── Counter animation ──
+  function animateCounter(el) {
+    // Cancel any in-progress animation
+    if (el._counterRaf) cancelAnimationFrame(el._counterRaf);
+    const target = parseFloat(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    const decimals = el.dataset.decimal ? parseInt(el.dataset.decimal) : 0;
+    const duration = 1600;
+    const start = performance.now();
+    function step(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 4);
+      el.textContent = (target * eased).toFixed(decimals) + suffix;
+      if (progress < 1) el._counterRaf = requestAnimationFrame(step);
+      else el.textContent = target.toFixed(decimals) + suffix;
+    }
+    el._counterRaf = requestAnimationFrame(step);
+  }
+
+  // ── Stat counter observer — replays every time ──
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+      } else {
+        // Reset to zero so it counts up again next time
+        const suffix = entry.target.dataset.suffix || '';
+        const decimals = entry.target.dataset.decimal ? parseInt(entry.target.dataset.decimal) : 0;
+        entry.target.textContent = (0).toFixed(decimals) + suffix;
+        if (entry.target._counterRaf) cancelAnimationFrame(entry.target._counterRaf);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+
+  // ── Horizontal scroll reveal for process steps (slight stagger already via reveal-stagger) ──
+  // ── Service card tilt on mouse ──
+  document.querySelectorAll('.service-card, .testi-card, .price-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(600px) rotateY(${x * 4}deg) rotateX(${-y * 4}deg) translateY(-2px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(600px) rotateY(0deg) rotateX(0deg) translateY(0)';
+      card.style.transition = 'transform 0.5s cubic-bezier(0.22,1,0.36,1), border-color 0.4s, background 0.3s';
+    });
+    card.addEventListener('mouseenter', () => {
+      card.style.transition = 'transform 0.1s, border-color 0.4s, background 0.3s';
+    });
+  });
+
+  // ── Gold rule animate on scroll (cv-card reveal-scale triggers counter too) ──
+
+  // ── Scroll listener (throttled with rAF) ──
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        updateProgress();
+        updateNav();
+        updateParallax();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+
+  // Init
+  updateProgress();
+  updateNav();
+</script>
+
+</body>
+</html>
